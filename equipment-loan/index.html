@@ -6,7 +6,16 @@
 <title>부서 비품 대여 안내 (시안)</title>
 <style>
   body { font-family: "Malgun Gothic", sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; line-height: 1.6; color: #222; background: #fff; }
-  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 2px solid #2b5c8a; }
+  body { background: #f2f4f7; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin: 0 0 12px; color: #2b5c8a; }
+  section { background: #fff; border: 1px solid #d5dbe3; border-radius: 10px; padding: 16px; margin: 16px 0; }
+  .target { border: 2px solid #2b5c8a; }
+  .target p { margin: 4px 0; } .target .who { font-size: 1.2rem; font-weight: bold; }
+  .steps { background: #eaf2fb; border: 2px solid #2b5c8a; }
+  .steps ol { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 8px; padding: 12px; margin-top: 8px; }
+  .steps li::before { content: counter(s); flex: 0 0 32px; height: 32px; border-radius: 50%; background: #2b5c8a; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .steps li b { display: block; }
   .draft { background: #fff3cd; border: 1px solid #e0b84c; padding: 2px 8px; border-radius: 4px; font-size: .85rem; }
   table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
   label { display: block; margin: 8px 0; } input, select, button { font: inherit; padding: 4px 8px; }
@@ -18,15 +27,24 @@
 <h1>부서 비품 대여 안내</h1>
 <p class="draft">시안입니다. 규칙과 일부 수량은 확정 전입니다.</p>
 
+<section class="target">
+<h2>누가 빌릴 수 있나요?</h2>
+<p class="who">학생을 제외한 모든 부서의 직원</p>
+<p>학생은 빌릴 수 없습니다.</p>
+<p>담당자: <strong>미정</strong> (이름·연락처 입력 필요)</p>
+</section>
+
+<section class="steps">
 <h2>빌리는 순서</h2>
 <ol>
-  <li>아래에서 비품과 반납일을 확인합니다.</li>
-  <li>담당자에게 부서, 이름, 연락처, 품목, 수량, 대여일, 사용 목적을 알립니다.</li>
-  <li>근무시간에 담당자에게 직접 받습니다.</li>
-  <li>반납일까지 담당자에게 직접 돌려줍니다.</li>
+  <li><span><b>확인하기</b>아래에서 비품과 반납일을 확인합니다.</span></li>
+  <li><span><b>담당자에게 알리기</b>부서, 이름, 연락처, 품목, 수량, 대여일, 사용 목적을 알립니다.</span></li>
+  <li><span><b>받기</b>근무시간에 담당자에게 직접 받습니다.</span></li>
+  <li><span><b>돌려주기</b>반납일까지 담당자에게 직접 돌려줍니다.</span></li>
 </ol>
-<p>대상: 학생을 제외한 모든 부서<br>담당자: <strong>미정</strong> (이름·연락처 입력 필요)</p>
+</section>
 
+<section>
 <h2>빌릴 수 있는 비품</h2>
 <table>
   <tr><th>품목</th><th>보유 수량</th></tr>
@@ -35,7 +53,9 @@
   <tr><td>음향 장비</td><td>확인 중</td></tr>
 </table>
 <p>지금 남은 수량은 담당자에게 확인해 주세요.</p>
+</section>
 
+<section>
 <h2>반납일 계산</h2>
 <label>대여일 <input type="date" id="start"></label>
 <label>대여 기간
@@ -48,7 +68,9 @@
 <p id="holidays"></p>
 <div id="result" aria-live="polite">대여일을 선택해 주세요.</div>
 <p>대여일을 1일째로 셉니다. 토·일요일은 자동으로 빼지만, <strong>공휴일과 학교 휴업일은 위에서 직접 추가</strong>해야 합니다.</p>
+</section>
 
+<section>
 <h2>대여 규칙 <span class="draft">확정 전</span></h2>
 <ul>
   <li>사용일 3근무일 전까지 알립니다.</li>
@@ -56,6 +78,7 @@
   <li>취소할 때는 받기 전에 담당자에게 알립니다.</li>
   <li>고장 나거나 잃어버리면 바로 담당자에게 알립니다. 처리 방법은 부서에서 확인해 정합니다.</li>
 </ul>
+</section>
 
 <script>
   const $ = id => document.getElementById(id);
