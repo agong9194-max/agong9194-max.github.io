@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아주대 학자금대출 신청·실행 (초안) — 2027학년도 1학기</title>
+<style>
+:root{--blue:#0a4a8f;--ink:#1c2430;--sub:#667085;--line:#e2e7ee;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:24px 18px 70px}
+h1{font-size:1.55rem;line-height:1.4;margin:10px 0 4px}
+h2{font-size:1.2rem;margin:40px 0 12px}
+h3{font-size:1.3rem;margin:2px 0 12px;line-height:1.45}
+a{color:var(--blue)}
+.draft{display:inline-block;background:#ffe27a;border-radius:6px;padding:1px 10px;font-size:.85rem;font-weight:700}
+.sub{color:var(--sub);font-size:.9rem;margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px}
+.schedule{padding:4px 18px}
+.row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{flex:0 0 3.2em;color:var(--blue)}
+.row strong{display:block;font-size:1.08rem}
+#dday{margin:12px 0 0;font-weight:700;color:var(--blue)}
+.alert{background:#fff4d6;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.95rem}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.done{list-style:none;margin:0 0 10px;padding:0}
+.done button{width:100%;text-align:left;background:#eaf5ee;border:0;border-radius:10px;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:.95rem;color:#1f6b3a;cursor:pointer;min-height:44px}
+.step{padding:22px 20px;border:2px solid var(--blue)}
+.phase{font-size:.85rem;font-weight:700;color:var(--blue)}
+.step ul{padding-left:20px;margin:0}
+.step li{margin:8px 0}
+.path{background:var(--bg);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btn{font:inherit;font-weight:700;min-height:52px;border-radius:12px;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:0 18px;cursor:pointer}
+.btn.main{flex:1;background:var(--blue);color:#fff}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+details.box{padding:4px 18px}
+details.box>*:last-child{margin-bottom:14px}
+details li{margin:8px 0;font-size:.95rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<span class="draft">초안 · 2027 기준은 (안), 확정 전</span>
+<h1>아주대 학자금대출<br>신청·실행 안내</h1>
+<p class="sub">2027학년도 1학기 · 2026. 12. 29. 작성<br><b>학교 공식 안내가 아닌 학습용 초안입니다.</b> 신청 전에 아주대 공지와 한국장학재단에서 확인하세요.</p>
+
+<h2>핵심 일정 <span class="sub">(안)</span></h2>
+<div class="box schedule">
+  <div class="row"><b>신청</b><div><strong>1. 5.(화) ~ 5. 19.(수) 18시</strong><span class="sub">매일 9~24시, 주말·공휴일 가능</span></div></div>
+  <div class="row"><b>실행</b><div><strong>1. 5.(화) ~ 5. 20.(목) 17시</strong><span class="sub">평일 9~17시</span></div></div>
+</div>
+<p id="dday" aria-live="polite"></p>
+<div class="alert"><b>등록금대출은 아주대 등록금 납부기간에만 실행할 수 있어요.</b><br>납부기간은 학교 등록 공지에서 꼭 확인하세요. 신청은 납부 마감 8주 전을 권장합니다.</div>
+
+<h2 id="how">신청·실행 방법</h2>
+<p class="sub" id="count" aria-live="polite"></p>
+<div class="bar"><i id="fill"></i></div>
+<ol class="done" id="done"></ol>
+
+<section class="box step" data-title="준비하기">
+  <div class="phase">신청 전</div>
+  <h3 tabindex="-1">전자서명을 준비하고 가입하기</h3>
+  <ul>
+    <li>공동·금융·간편 인증서 중 <b>하나</b> 준비</li>
+    <li><a href="https://www.kosaf.go.kr" target="_blank" rel="noopener">한국장학재단</a> 홈페이지나 앱에서 회원가입(기존 회원은 생략)</li>
+    <li>본인 명의 계좌 준비(재단 제휴은행)</li>
+  </ul>
+</section>
+
+<section class="box step" data-title="가구원 동의" hidden>
+  <div class="phase">신청 전</div>
+  <h3 tabindex="-1">가구원 정보제공 동의 받기</h3>
+  <ul>
+    <li>미혼이면 <b>부모 두 분</b>, 기혼이면 <b>배우자</b></li>
+    <li>처음 한 번만 하면 됩니다(가구원이 바뀌면 다시)</li>
+    <li>취업 후 상환 생활비대출은 실행 마감 <b>8주 전까지</b> 마쳐야 해요</li>
+  </ul>
+  <div class="path">홈페이지 → 장학금/학자금대출 → 학자금 지원구간 → 가구원 정보제공 동의하기</div>
+</section>
+
+<section class="box step" data-title="대출 신청" hidden>
+  <div class="phase">신청 · ~5. 19. 18시</div>
+  <h3 tabindex="-1">금융교육을 듣고 대출 신청하기</h3>
+  <ul>
+    <li>학생 <b>본인</b>이 직접 신청</li>
+    <li>온라인 <b>금융교육</b>을 듣지 않으면 신청할 수 없어요</li>
+    <li>취업 후 상환 / 일반 상환, 등록금 / 생활비를 고릅니다</li>
+  </ul>
+  <div class="path">로그인 → 학자금대출 신청 → 신청서 작성 → 동의·서약 → 정보 입력 → 대출 선택 → 신청</div>
+  <details>
+    <summary>자격 조건 보기</summary>
+    <ul>
+      <li><b>취업 후 상환</b>(소득이 생긴 뒤 갚음): 학부 만 35세·대학원 만 40세 이하. 학부 재학생은 직전학기 12학점 이상</li>
+      <li><b>일반 상환</b>(기간을 정해 갚음): 만 55세 이하. 재학생은 70점(C) 이상, 학부는 12학점 이상도 필요</li>
+      <li><b>생활비</b>(취업 후 상환): 학부는 지원 다 구간 이하(라 구간은 긴급생계곤란자), 대학원은 나 구간 이하. 다자녀·자립준비청년 학부생은 제한 없음</li>
+      <li>신·편·재입학생, 장애인은 성적·학점 기준 제외. 금리는 연 1.70%</li>
+      <li>선취업 후진학자 등 예외가 있습니다. 애매하면 1599-2000에 확인하세요</li>
+    </ul>
+  </details>
+</section>
+
+<section class="box step" data-title="서류 확인" hidden>
+  <div class="phase">신청 1~3일(영업일) 뒤</div>
+  <h3 tabindex="-1">낼 서류가 있는지 확인하기</h3>
+  <ul>
+    <li><b>‘필수서류완료’</b>면 낼 것이 없어요</li>
+    <li>대상이면 스캔 파일이나 사진을 올려야 접수가 끝납니다</li>
+  </ul>
+  <div class="path">학자금대출 → 학자금대출 신청 → 서류제출현황</div>
+</section>
+
+<section class="box step" data-title="승인 확인" hidden>
+  <div class="phase">심사</div>
+  <h3 tabindex="-1">‘대출 승인’ 확인하기</h3>
+  <ul>
+    <li>승인되면 문자가 옵니다</li>
+    <li>‘심사중’·‘거절’이면 사유를 확인하고 해결하세요</li>
+  </ul>
+  <div class="path">학자금대출 → 학자금대출 실행 → 학자금대출 실행(신청현황)</div>
+  <details>
+    <summary>거절됐어요 (특별승인)</summary>
+    <ul>
+      <li><b>학점 미달</b>: 직전학기 6학점 이상 + 특별승인 교육</li>
+      <li><b>성적 미달(일반 상환)</b>: 60점 이상 + 특별승인 교육</li>
+      <li>성적·학점 사유는 모두 2회까지(1회는 긴급곤란 사유로 가능)</li>
+      <li><b>등록금을 이미 냄</b>: 대학 추천 필요, 1회. <a href="https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=371170" target="_blank" rel="noopener">아주대 특별승인 안내(2026-2)</a></li>
+    </ul>
+  </details>
+</section>
+
+<section class="box step" data-title="대출 실행" hidden>
+  <div class="phase">실행 · ~5. 20. 17시 · 평일 9~17시</div>
+  <h3 tabindex="-1">‘대출 실행’ 직접 누르기</h3>
+  <p><b>승인만으로는 끝나지 않아요.</b></p>
+  <ul>
+    <li><b>등록금</b>: 아주대 납부기간 안에 실행. 돈은 학교로 바로 갑니다</li>
+    <li><b>생활비</b>: 학기당 200만 원까지(10만 원 이상, 5만 원 단위). 내 계좌로 들어옵니다</li>
+  </ul>
+  <div class="path">실행(신청현황) → 전자서명 → 정보·대출조건 입력 → 약정 체결 → <b>대출 실행</b></div>
+  <details>
+    <summary>등록 전에 생활비가 필요해요</summary>
+    <ul>
+      <li>등록 예정인 재학생만, <b>1회 최대 50만 원</b>(학사정보 등 확인 필요)</li>
+      <li>등록하지 않으면 바로 갚아야 하고 다음 대출이 제한될 수 있어요</li>
+    </ul>
+  </details>
+</section>
+
+<section class="box step" data-title="등록 확인" hidden>
+  <div class="phase">마무리</div>
+  <h3 tabindex="-1">등록이 됐는지 확인하기</h3>
+  <ul>
+    <li>등록금대출: 아래에서 납부 확인(학부생 기준)</li>
+    <li>생활비대출: 내 계좌 입금 확인</li>
+    <li>장학금과 등록금대출의 합이 등록금을 넘으면 그만큼 갚아야 해요</li>
+  </ul>
+  <div class="path">아주대 포털 → 학사서비스 → 학사(학부) → 등록 → 등록금 납부 확인</div>
+</section>
+
+<section class="box step" data-title="완료" hidden>
+  <h3 tabindex="-1">모두 확인했어요</h3>
+  <p>위의 완료 목록을 누르면 다시 볼 수 있습니다.</p>
+</section>
+
+<div class="btns">
+  <button type="button" class="btn" id="prev">이전</button>
+  <button type="button" class="btn main" id="next">확인했어요, 다음 단계</button>
+</div>
+<p class="sub" style="margin-top:10px">진행 상황은 이 기기에만 저장됩니다. <a href="#" id="reset">처음부터 다시</a></p>
+
+<h2>더 확인할 것</h2>
+<details class="box">
+  <summary>자료끼리 다른 내용</summary>
+  <ul>
+    <li><b>분할납부</b>: 아주대 2026-2 안내는 “분납 신청자는 대출 불가”, 기준(안)에는 분납 연계 대출이 있음. <b>분납 신청 전에 학생지원팀에 확인하세요.</b></li>
+    <li><b>일반 상환 학점 미달 특별승인</b>: 2026-2 안내는 60점 이상도 필요, 기준(안) 주요 사항은 6학점 이상 + 교육. 기준(안) 각주에는 60점 문구가 남아 있음.</li>
+    <li><b>생활비 지원구간</b>: 2026-2 안내는 학부 8구간·대학원 6구간, 기준(안)은 다·나 구간.</li>
+  </ul>
+</details>
+<p style="margin-top:24px"><b>문의</b><br>한국장학재단 <a href="tel:1599-2000">1599-2000</a><br>아주대 학생지원팀 <a href="tel:031-219-2036">031-219-2036</a></p>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var steps=[].slice.call(document.querySelectorAll('.step')),total=steps.length-1,KEY='ajou-loan-wizard';
+  var cur=0,reached=0;
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s){reached=Math.min(Math.max(s.reached|0,0),total);cur=Math.min(Math.max(s.cur|0,0),reached);}}catch(e){}
+  function render(move){
+    steps.forEach(function(el,i){el.hidden=i!==cur;});
+    $('done').innerHTML='';
+    for(var i=0;i<reached;i++){
+      if(i===cur)continue;
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.textContent='✓ '+(i+1)+'. '+steps[i].dataset.title+' — 다시 보기';
+      b.onclick=(function(n){return function(){cur=n;render(true);};})(i);
+      li.appendChild(b);$('done').appendChild(li);
+    }
+    $('count').textContent=cur<total?(cur+1)+' / '+total+' 단계':'완료';
+    $('fill').style.width=(reached/total*100)+'%';
+    $('prev').hidden=cur===0;
+    $('next').hidden=cur===total;
+    $('next').textContent=cur===total-1?'확인했어요, 마치기':'확인했어요, 다음 단계';
+    try{localStorage.setItem(KEY,JSON.stringify({cur:cur,reached:reached}));}catch(e){}
+    if(move){var h=steps[cur].querySelector('h3');h.focus({preventScroll:true});steps[cur].scrollIntoView({block:'start'});}
+  }
+  $('next').onclick=function(){cur++;reached=Math.max(reached,cur);render(true);};
+  $('prev').onclick=function(){cur--;render(true);};
+  $('reset').onclick=function(e){e.preventDefault();cur=0;reached=0;render(false);$('how').scrollIntoView();};
+
+  var now=new Date(),start=new Date(2027,0,5,9),a=new Date(2027,4,19,18),r=new Date(2027,4,20,17);
+  function days(d){return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);}
+  function left(d){var n=days(d);return n===0?'오늘까지':n+'일 남음';}
+  $('dday').textContent=now<start?(days(start)===0?'오늘 9시에 신청이 시작됩니다':'신청 시작까지 '+days(start)+'일'):now<a?'지금 신청 기간 · 마감 '+left(a):now<r?'신청 마감 · 실행 '+left(r):'이번 학기 대출 기간(안)이 끝났습니다';
+  render(false);
+})();
+</script>
+</body>
+</html>
